@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Noah 🎀💗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Petals / Sparkles Background -->
+  <div class="floating-decor" aria-hidden="true" id="floating-decor"></div>
+
+  <!-- Envelope / Gift Reveal Overlay -->
+  <div class="intro-overlay" id="intro-overlay" role="dialog" aria-modal="true" aria-label="Birthday card cover">
+    <div class="intro-card">
+      <div class="bow-svg" aria-hidden="true">
+        <svg viewBox="0 0 120 70" width="96" height="56">
+          <path d="M60 35 C40 10, 8 8, 12 34 C15 52, 42 46, 60 35 Z" fill="#F48FB1" stroke="#C2185B" stroke-width="2" />
+          <path d="M60 35 C80 10, 112 8, 108 34 C105 52, 78 46, 60 35 Z" fill="#F48FB1" stroke="#C2185B" stroke-width="2" />
+          <path d="M55 38 L38 66 L50 60 L58 40 Z" fill="#F06292" stroke="#C2185B" stroke-width="1.8" />
+          <path d="M65 38 L82 66 L70 60 L62 40 Z" fill="#F06292" stroke="#C2185B" stroke-width="1.8" />
+          <circle cx="60" cy="35" r="8" fill="#FCE4EC" stroke="#C2185B" stroke-width="2" />
+        </svg>
+      </div>
+      <p class="intro-tag">A Special Surprise For</p>
+      <h1 class="intro-name">Noah</h1>
+      <p class="intro-sub">Tap the ribbon to open your birthday keepsake 🎀</p>
+      <button class="btn-primary btn-glow" id="open-gift-btn" type="button">
+        Open Your Gift 💗
+      </button>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="top-nav">
+    <a href="#hero" class="nav-brand">Noah's Day 🎀</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#letter">Birthday Note</a>
+      <a href="#gallery">Memories</a>
+      <a href="#cake-section">Make a Wish</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn-pill" id="music-toggle" type="button" aria-pressed="false" title="Play birthday chime">
+        🎵 Chime
+      </button>
+      <button class="btn-pill btn-pill-pink" id="confetti-btn" type="button" title="Celebrate with confetti">
+        🎉 Celebrate
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="hero-content">
+        <span class="eyebrow">✨ It's Your Special Day ✨</span>
+        <h1 class="hero-title">
+          Happy Birthday,<br />
+          <span class="script-accent">Sweetest Noah</span> 💗
+        </h1>
+        <p class="hero-subtitle">
+          Celebrating your radiant smile, your kind heart, and every unforgettable moment you bring into the world.
+        </p>
+        <div class="hero-cta">
+          <a href="#letter" class="btn-primary">Read Your Note 💌</a>
+          <a href="#gallery" class="btn-secondary">View Photo Album 📸</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="polaroid hero-polaroid-back" aria-hidden="true">
+          <img src="images/noah-05.jpg" alt="" />
+        </div>
+        <div class="polaroid hero-polaroid-main">
+          <div class="tape-strip"></div>
+          <img src="images/noah-02.jpg" alt="Noah smiling" />
+          <p class="polaroid-caption">Birthday Girl 🎀</p>
+        </div>
+        <div class="polaroid hero-polaroid-front" aria-hidden="true">
+          <img src="images/noah-10.jpg" alt="" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Birthday Message Section -->
+    <section class="letter-section" id="letter">
+      <div class="section-header">
+        <span class="section-kicker">From the Heart</span>
+        <h2>A Birthday Note for You 💕</h2>
+      </div>
+
+      <article class="letter-card">
+        <div class="letter-bow" aria-hidden="true">🎀</div>
+        <div class="letter-inner">
+          <p class="letter-salutation">Dearest Noah,</p>
+          <p class="letter-body">
+            Happy Birthday to the sweetest girl! 💗 I hope your day is as beautiful and special as you are. May this new year of your life be filled with happiness, love, laughter, and endless beautiful memories. You deserve all the good things in the world. Keep shining, smiling, and being the amazing person you are. Wishing you a year full of blessings and everything your heart wishes for. Love you! 🎀💕
+          </p>
+          <div class="letter-footer">
+            <span class="letter-sign">With so much love, always 💗</span>
+            <button class="btn-heart" id="send-love-btn" type="button">
+              Send a Heart <span id="heart-count">0</span> 💗
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Photo Gallery Section (All 13 Photos) -->
+    <section class="gallery-section" id="gallery">
+      <div class="section-header">
+        <span class="section-kicker">Captured Moments</span>
+        <h2>Noah's Scrapbook ✨</h2>
+        <p class="section-desc">Tap any polaroid to view it up close, or start a dreamy slideshow.</p>
+        <button class="btn-secondary btn-small" id="start-slideshow-btn" type="button">
+          ▶ Play Slideshow
+        </button>
+      </div>
+
+      <div class="gallery-grid" id="gallery-grid">
+        <!-- Populated by script.js with all 13 photos -->
+      </div>
+    </section>
+
+    <!-- Interactive Birthday Cake / Make a Wish -->
+    <section class="cake-section" id="cake-section">
+      <div class="cake-card">
+        <span class="section-kicker">Birthday Magic</span>
+        <h2>Make a Birthday Wish 🕯️</h2>
+        <p class="cake-instruction" id="cake-instruction">
+          Close your eyes, make a wish, and tap the button below to blow out your candles!
+        </p>
+
+        <div class="cake-stage" id="cake-stage">
+          <svg class="cake-svg" viewBox="0 0 260 220" width="240" height="200" aria-label="Birthday cake with candles">
+            <!-- Plate -->
+            <ellipse cx="130" cy="196" rx="105" ry="16" fill="#FCE4EC" stroke="#F48FB1" stroke-width="2" />
+            <!-- Bottom Tier -->
+            <rect x="45" y="132" width="170" height="60" rx="14" fill="#F8BBD0" stroke="#EC407A" stroke-width="2" />
+            <path d="M45 148 Q65 162 85 148 T125 148 T165 148 T215 148" fill="none" stroke="#FFF8FA" stroke-width="6" stroke-linecap="round" />
+            <!-- Top Tier -->
+            <rect x="72" y="82" width="116" height="52" rx="12" fill="#FCE4EC" stroke="#EC407A" stroke-width="2" />
+            <path d="M72 98 Q90 110 108 98 T144 98 T188 98" fill="none" stroke="#F48FB1" stroke-width="5" stroke-linecap="round" />
+            <!-- Decorative Dots -->
+            <circle cx="80" cy="172" r="4" fill="#FFF8FA" />
+            <circle cx="105" cy="172" r="4" fill="#D4AF37" />
+            <circle cx="130" cy="172" r="4" fill="#FFF8FA" />
+            <circle cx="155" cy="172" r="4" fill="#D4AF37" />
+            <circle cx="180" cy="172" r="4" fill="#FFF8FA" />
+
+            <!-- Candles -->
+            <g class="candles">
+              <!-- Candle 1 -->
+              <rect x="96" y="48" width="10" height="34" rx="3" fill="#FFF" stroke="#F06292" stroke-width="1.5" />
+              <line x1="101" y1="44" x2="101" y2="48" stroke="#3D2430" stroke-width="1.5" />
+              <path class="flame" d="M101 26 C106 34, 106 42, 101 44 C96 42, 96 34, 101 26 Z" fill="#FFD54F" />
+              <path class="flame-inner" d="M101 32 C103 36, 103 41, 101 43 C99 41, 99 36, 101 32 Z" fill="#FF7043" />
+
+              <!-- Candle 2 -->
+              <rect x="125" y="42" width="10" height="40" rx="3" fill="#F48FB1" stroke="#C2185B" stroke-width="1.5" />
+              <line x1="130" y1="38" x2="130" y2="42" stroke="#3D2430" stroke-width="1.5" />
+              <path class="flame" d="M130 20 C135 28, 135 36, 130 38 C125 36, 125 28, 130 20 Z" fill="#FFD54F" />
+              <path class="flame-inner" d="M130 26 C132 30, 132 35, 130 37 C128 35, 128 30, 130 26 Z" fill="#FF7043" />
+
+              <!-- Candle 3 -->
+              <rect x="154" y="48" width="10" height="34" rx="3" fill="#FFF" stroke="#F06292" stroke-width="1.5" />
+              <line x1="159" y1="44" x2="159" y2="48" stroke="#3D2430" stroke-width="1.5" />
+              <path class="flame" d="M159 26 C164 34, 164 42, 159 44 C154 42, 154 34, 159 26 Z" fill="#FFD54F" />
+              <path class="flame-inner" d="M159 32 C161 36, 161 41, 159 43 C157 41, 157 36, 159 32 Z" fill="#FF7043" />
+            </g>
+          </svg>
+        </div>
+
+        <button class="btn-primary" id="blow-candles-btn" type="button">
+          Blow Out Candles ✨
+        </button>
+      </div>
+    </section>
+
+    <!-- Sweet Wishes Jar -->
+    <section class="wishes-section">
+      <div class="wishes-card">
+        <span class="section-kicker">Little Reminders</span>
+        <h2>A Jar Full of Wishes 🎀</h2>
+        <p class="wish-quote" id="wish-quote">
+          “May every morning greet you with sunshine and every evening bring you peace.”
+        </p>
+        <button class="btn-secondary" id="next-wish-btn" type="button">
+          Draw Another Wish 💕
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made with endless love for <strong>Noah</strong> 🎀💕</p>
+    <a href="#hero" class="back-to-top">Back to Top ↑</a>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close photo">✕</button>
+    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="Previous photo">‹</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="Noah photo" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="Next photo">›</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
